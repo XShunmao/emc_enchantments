@@ -1,1 +1,24 @@
-{"values": ["#projecte:klein_stars"]}
+{
+  "replace": false,
+  "values": [
+    "#projecte:klein_stars",
+    "projectexa:magnum_star_ein",
+    "projectexa:magnum_star_zwei",
+    "projectexa:magnum_star_drei",
+    "projectexa:magnum_star_vier",
+    "projectexa:magnum_star_sphere",
+    "projectexa:magnum_star_omega",
+    "projectexa:colossal_star_ein",
+    "projectexa:colossal_star_zwei",
+    "projectexa:colossal_star_drei",
+    "projectexa:colossal_star_vier",
+    "projectexa:colossal_star_sphere",
+    "projectexa:colossal_star_omega",
+    "projectexa:gargantuan_star_ein",
+    "projectexa:gargantuan_star_zwei",
+    "projectexa:gargantuan_star_drei",
+    "projectexa:gargantuan_star_vier",
+    "projectexa:gargantuan_star_sphere",
+    "projectexa:gargantuan_star_omega"
+  ]
+}
