@@ -2,13 +2,12 @@ package com.emc_enchantments.emc;
 
 import moze_intel.projecte.api.capabilities.block_entity.IEmcStorage.EmcAction;
 import moze_intel.projecte.api.capabilities.item.IItemEmcHolder;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.CuriosTags;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,8 +17,13 @@ import java.util.List;
  * every operation reads and mutates the real ProjectE item stacks on the server thread.
  */
 public final class EmcWallet {
-    public static final TagKey<Item> KLEIN_STAR =
-            ItemTags.create(ResourceLocation.fromNamespaceAndPath("projecte", "klein_stars"));
+    /**
+     * ProjectE registers its stars in projecte:klein_stars, while ProjectEX Arcanum's
+     * Magnum/Colossal/Gargantuan stars and Final Star are only registered in the Curios
+     * klein_star slot tag. ProjectE also feeds its own stars into that Curios tag, so
+     * the Curios tag is the common union used for the wallet and for charging.
+     */
+    public static final TagKey<Item> KLEIN_STAR = CuriosTags.createItemTag("klein_star");
 
     private EmcWallet() {
     }
