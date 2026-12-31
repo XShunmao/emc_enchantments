@@ -1,0 +1,121 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.152'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    enable {
+        version = project.neo_version
+        disableRecompilation = true
+    }
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('runs/client')
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            gameDirectory = project.file('runs/server')
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+repositories {
+    mavenCentral()
+}
+
+configurations {
+    nfrtExtraTools {
+        canBeConsumed = false
+        canBeResolved = true
+        transitive = false
+    }
+}
+
+dependencies {
+    nfrtExtraTools 'net.neoforged.installertools:binarypatcher:2.1.2:fatjar'
+    // Third-party mod JARs are NOT part of this repository.
+    // Put them in libs/ locally before building; see libs/README.md.
+    compileOnly files('libs/projecte-1.21.1-pe1.1.0.jar')
+    compileOnly files('libs/curios-neoforge-9.6.1+1.21.1.jar')
+    compileOnly files('libs/enchantinginfuser-neoforge-21.1.4+1.21.1.jar')
+    compileOnly files('libs/puzzleslib-neoforge-21.1.66+1.21.1.jar')
+    compileOnly files('libs/onekeyminer-neoforge-1.7.0+1.21.1.jar')
+    runtimeOnly files('libs/projecte-1.21.1-pe1.1.0.jar')
+    runtimeOnly files('libs/curios-neoforge-9.6.1+1.21.1.jar')
+    runtimeOnly files('libs/enchantinginfuser-neoforge-21.1.4+1.21.1.jar')
+    runtimeOnly files('libs/puzzleslib-neoforge-21.1.66+1.21.1.jar')
+    runtimeOnly files('libs/onekeyminer-neoforge-1.7.0+1.21.1.jar')
+
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+afterEvaluate {
+    tasks.named('createMinecraftArtifacts').configure {
+        addArtifactsToManifest(configurations.nfrtExtraTools)
+    }
+}
+
+tasks.named('test') {
+    classpath = sourceSets.test.output + sourceSets.main.output + configurations.testRuntimeClasspath + sourceSets.main.compileClasspath
+    useJUnitPlatform()
+}
+
+tasks.named('compileTestJava') {
+    // Unit tests reference main classes whose signatures use Minecraft/NeoForge types.
+    classpath += sourceSets.main.compileClasspath
+}
+
+tasks.register('writeCompileClasspath') {
+    doLast {
+        file('build/compile-classpath.txt').parentFile.mkdirs()
+        file('build/compile-classpath.txt').text = sourceSets.main.compileClasspath.asPath
+    }
+}
+tasks.register('writeTestClasspath') {
+    doLast {
+        file('build/test-classpath.txt').parentFile.mkdirs()
+        file('build/test-classpath.txt').text = sourceSets.test.runtimeClasspath.asPath
+    }
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.fork = false
+}

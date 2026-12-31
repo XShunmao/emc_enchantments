@@ -1,0 +1,23 @@
+{
+  "enchantment.emc_enchantments.krypton_shield": "氪金护盾",
+  "enchantment.emc_enchantments.krypton_buffer": "氪金缓冲",
+  "enchantment.emc_enchantments.krypton_respiration": "氪金呼吸",
+  "enchantment.emc_enchantments.krypton_flight": "氪金飞行",
+  "enchantment.emc_enchantments.krypton_solar": "太阳能",
+  "enchantment.emc_enchantments.krypton_high_dimensional": "高维充能",
+  "enchantment.emc_enchantments.krypton_damage": "氪金伤害",
+  "enchantment.emc_enchantments.krypton_harvest_crop": "氪金收获-作物",
+  "enchantment.emc_enchantments.krypton_harvest_mineral": "氪金收获-矿物",
+  "enchantment.emc_enchantments.krypton_shield.desc": "消耗饰品槽内卡莱恩能量之心的 EMC 抵挡伤害；生效时不消耗胸甲耐久。",
+  "enchantment.emc_enchantments.krypton_buffer.desc": "消耗饰品槽内卡莱恩能量之心的 EMC 抵挡摔落伤害；生效时不消耗鞋子耐久。",
+  "enchantment.emc_enchantments.krypton_respiration.desc": "氧气不足时消耗 1 EMC 补满氧气。",
+  "enchantment.emc_enchantments.krypton_flight.desc": "以每秒 1 EMC 开启创造飞行；装备鞘翅时飞行速度提高 50%。",
+  "enchantment.emc_enchantments.krypton_solar.desc": "每分钟为能量之心充入 EMC：10/20/40/80/160。",
+  "enchantment.emc_enchantments.krypton_high_dimensional.desc": "每分钟为能量之心充入大量 EMC：1万/2万/4万/8万/16万。",
+  "enchantment.emc_enchantments.krypton_damage.desc": "每 5 秒以 10 EMC 叠加一层锋锐，最多 10 层；每层使武器伤害翻倍。",
+  "enchantment.emc_enchantments.krypton_harvest_crop.desc": "以每株 1 EMC 使作物产物加倍且不消耗锄头耐久；种子数量不变。",
+  "enchantment.emc_enchantments.krypton_harvest_mineral.desc": "矿石方块消耗 5 EMC、其他方块消耗 1 EMC，使矿物掉落增加 500% 且不消耗镐子耐久。",
+  "effect.emc_enchantments.krypton_sharpness": "锋锐",
+  "death.attack.emc_enchantments.flight_exhaustion": "%1$s 的氪金飞行能量耗尽",
+  "key.categories.emc_enchantments": "EMC附魔0.0.1"
+}

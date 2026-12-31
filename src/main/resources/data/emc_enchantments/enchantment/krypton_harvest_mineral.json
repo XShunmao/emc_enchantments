@@ -1,0 +1,13 @@
+{
+  "description": {"translate": "enchantment.emc_enchantments.krypton_harvest_mineral"},
+  "supported_items": "#emc_enchantments:enchantable/pickaxes",
+  "primary_items": "#emc_enchantments:enchantable/pickaxes",
+  "weight": 1,
+  "max_level": 1,
+  "min_cost": {"base": 1, "per_level_above_first": 0},
+  "max_cost": {"base": 1, "per_level_above_first": 0},
+  "anvil_cost": 1,
+  "slots": ["mainhand"],
+  "exclusive_set": "#emc_enchantments:exclusive/harvest",
+  "effects": {}
+}

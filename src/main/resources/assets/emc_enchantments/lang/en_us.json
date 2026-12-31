@@ -1,0 +1,23 @@
+{
+  "enchantment.emc_enchantments.krypton_shield": "Krypton Shield",
+  "enchantment.emc_enchantments.krypton_buffer": "Krypton Buffer",
+  "enchantment.emc_enchantments.krypton_respiration": "Krypton Respiration",
+  "enchantment.emc_enchantments.krypton_flight": "Krypton Flight",
+  "enchantment.emc_enchantments.krypton_solar": "Solar Charging",
+  "enchantment.emc_enchantments.krypton_high_dimensional": "High-Dimensional Charging",
+  "enchantment.emc_enchantments.krypton_damage": "Krypton Damage",
+  "enchantment.emc_enchantments.krypton_harvest_crop": "Krypton Harvest - Crops",
+  "enchantment.emc_enchantments.krypton_harvest_mineral": "Krypton Harvest - Minerals",
+  "enchantment.emc_enchantments.krypton_shield.desc": "Spends EMC from equipped Klein Stars to absorb damage without wearing the chestplate.",
+  "enchantment.emc_enchantments.krypton_buffer.desc": "Spends EMC to absorb fall damage without wearing the boots.",
+  "enchantment.emc_enchantments.krypton_respiration.desc": "Refills air for 1 EMC when it runs low.",
+  "enchantment.emc_enchantments.krypton_flight.desc": "Grants creative flight for 1 EMC per second; +50% speed with elytra.",
+  "enchantment.emc_enchantments.krypton_solar.desc": "Adds 10/20/40/80/160 EMC to the star every minute.",
+  "enchantment.emc_enchantments.krypton_high_dimensional.desc": "Adds 10k/20k/40k/80k/160k EMC to the star every minute.",
+  "enchantment.emc_enchantments.krypton_damage.desc": "Spends 10 EMC every 5 seconds for a stack of Sharpness; each stack doubles weapon damage.",
+  "enchantment.emc_enchantments.krypton_harvest_crop.desc": "Doubles crop produce for 1 EMC without damaging the hoe; seed counts stay unchanged.",
+  "enchantment.emc_enchantments.krypton_harvest_mineral.desc": "Ores cost 5 EMC and other blocks 1 EMC; mineral drops are increased by 500% without damaging the pickaxe.",
+  "effect.emc_enchantments.krypton_sharpness": "Krypton Sharpness",
+  "death.attack.emc_enchantments.flight_exhaustion": "%1$s ran out of krypton flight energy",
+  "key.categories.emc_enchantments": "EMC Enchantments 0.0.1"
+}

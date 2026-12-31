@@ -1,0 +1,13 @@
+{
+  "description": {"translate": "enchantment.emc_enchantments.krypton_solar"},
+  "supported_items": "#emc_enchantments:enchantable/klein_stars",
+  "primary_items": "#emc_enchantments:enchantable/klein_stars",
+  "weight": 1,
+  "max_level": 5,
+  "min_cost": {"base": 1, "per_level_above_first": 0},
+  "max_cost": {"base": 25, "per_level_above_first": 0},
+  "anvil_cost": 5,
+  "slots": ["any"],
+  "exclusive_set": "#emc_enchantments:exclusive/solar",
+  "effects": {}
+}

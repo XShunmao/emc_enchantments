@@ -1,0 +1,6 @@
+{
+  "message_id": "emc_enchantments.flight_exhaustion",
+  "scaling": "never",
+  "exhaustion": 0.0,
+  "effects": "hurt"
+}
